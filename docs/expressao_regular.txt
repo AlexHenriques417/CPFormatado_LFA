@@ -1,0 +1,14 @@
+\A(?:[0-9]{11}|[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2})\Z
+
+Expressão regular em Python
+
+[0-9] representa um dígito de 0 a 9. O grupo (?:...) reúne as duas
+alternativas separadas por |.
+
+- O formato puro tem 11 dígitos, como em 12345678909.
+- O formato pontuado tem três grupos de três dígitos e um grupo final de
+  dois dígitos. Um ponto literal (\.) segue cada um dos dois primeiros
+  grupos e um hífen (-) precede o grupo final, como em 123.456.789-09.
+
+As âncoras \A e \Z exigem que toda a entrada corresponda à expressão.
+Assim como o autômato, a expressão verifica apenas o formato do CPF.
