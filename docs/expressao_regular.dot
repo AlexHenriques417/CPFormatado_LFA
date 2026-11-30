@@ -1,0 +1,25 @@
+digraph ExpressaoRegularCPF {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45,
+         ranksep=0.35, labelloc=t, fontname="Arial",
+         label=<<FONT POINT-SIZE="22">Expressão regular do CPF</FONT><BR/>
+                <FONT FACE="Courier New" POINT-SIZE="16">&#92;A(?:[0-9]{11}|[0-9]{3}&#92;.[0-9]{3}&#92;.[0-9]{3}-[0-9]{2})&#92;Z</FONT><BR/><BR/>>];
+  node [shape=box, style=rounded, fontname="Courier New", fontsize=15,
+        width=0.35, height=0.4, margin="0.12,0.07"];
+  edge [fontname="Arial", fontsize=12, arrowsize=0.75];
+
+  inicio [shape=point, width=0.09, height=0.09];
+  fim [shape=doublecircle, label="", width=0.18, height=0.18, fixedsize=true];
+
+  puro [label="[0-9]{11}"];
+  grupo1 [label="[0-9]{3}\\."];
+  grupo2 [label="[0-9]{3}\\."];
+  grupo3 [label="[0-9]{3}-"];
+  grupo4 [label="[0-9]{2}"];
+
+  { rank=same; puro; grupo2; }
+
+  inicio -> puro [label="formato puro"];
+  puro -> fim;
+  inicio -> grupo1 [label="formato pontuado"];
+  grupo1 -> grupo2 -> grupo3 -> grupo4 -> fim;
+}
