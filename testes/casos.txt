@@ -1,0 +1,36 @@
+# Formato: palavra;esperado   (esperado = aceita ou rejeita)
+# <vazia> representa a palavra vazia (epsilon).
+# Linhas que comecam com # sao comentarios.
+
+# ---------- OBRIGATORIAS (enunciado) ----------
+123.456.789-09;aceita
+12345678909;aceita
+123.456.78909;rejeita
+123456789-09;rejeita
+123.456.789-0;rejeita
+1234567890;rejeita
+123.456.789-091;rejeita
+
+# ---------- PROPRIAS: 10 que devem ser ACEITAS ----------
+00000000000;aceita
+99999999999;aceita
+000.000.000-00;aceita
+999.999.999-99;aceita
+012.345.678-90;aceita
+01234567890;aceita
+111.444.777-35;aceita
+52998224725;aceita
+529.982.247-25;aceita
+100.200.300-40;aceita
+
+# ---------- PROPRIAS: 10 que devem ser REJEITADAS ----------
+<vazia>;rejeita
+123;rejeita
+123456789012;rejeita
+1234567890a;rejeita
+123.456.789.09;rejeita
+123..456.789-09;rejeita
+123.456.789-;rejeita
+abc.def.ghi-jk;rejeita
+12.345.678-909;rejeita
+123.456.789-09 ;rejeita
